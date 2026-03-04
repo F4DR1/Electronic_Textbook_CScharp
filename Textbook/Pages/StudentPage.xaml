@@ -1,0 +1,65 @@
+﻿<Page x:Class="Textbook.Pages.StudentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Textbook.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="StudentPage">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.5*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="0.02*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <Grid Grid.Column="0" Background="#67217a">
+            <Viewbox>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="270">
+                    <Image Source="../Resources/Logotype.png" Height="300" Width="NaN" Margin="-15"/>
+
+                    <TextBlock x:Name="AppTitle" Text="Электронный учебник по C#" FontSize="34" FontWeight="Bold" Foreground="White"
+                            TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Width="NaN" Margin="10,-10,10,25"/>
+
+                    <StackPanel Width="NaN" Margin="10,0,10,10">
+                        <Button x:Name="TheoryButton" Click="Theory_ButtonClick" IsEnabled="False" Content="Теория" Width="NaN" Height="50"/>
+                        <Button x:Name="PracticButton" Click="Practic_ButtonClick" IsEnabled="True" Content="Практические работы"
+                                Width="NaN" Height="50"/>
+                        <Button x:Name="TestsButton" Click="Tests_ButtonClick" IsEnabled="True" Content="Тесты" Width="NaN" Height="50"/>
+
+                        <Button Click="DownloadWorkbook_ButtonClick" IsEnabled="True" Content="Загрузить тетрадь" Width="NaN" Height="50"
+                                Margin="0,25,0,0"/>
+
+                        <Button Click="Menu_ButtonClick" IsEnabled="True" Content="В меню" Margin="0,25,0,0" Width="NaN" Height="50"/>
+                    </StackPanel>
+                </StackPanel>
+            </Viewbox>
+        </Grid>
+
+        <Grid Grid.Column="1">
+            <ScrollViewer VerticalScrollBarVisibility="Visible">
+                <Viewbox VerticalAlignment="Top">
+                    <StackPanel x:Name="SectionsPanel" Margin="5">
+                        
+                    </StackPanel>
+                </Viewbox>
+            </ScrollViewer>
+        </Grid>
+        
+        <Grid Grid.Column="2" Background="#67217a"/>
+        
+        <Grid Grid.Column="3">
+            <ScrollViewer VerticalScrollBarVisibility="Visible">
+                <Viewbox VerticalAlignment="Top">
+                    <StackPanel x:Name="ContentPanel" Margin="5">
+
+                    </StackPanel>
+                </Viewbox>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>
